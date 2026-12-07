@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-07T08:38:10Z",
+ "generado": "2026-12-07T08:43:28Z",
  "edicion": "2026-S50",
  "edicion_texto": "Semana del 7 de diciembre de 2026",
  "envio": "2026-12-08T13:30:00+01:00",
@@ -13,7 +13,9 @@
   "Pernoctaciones en apartamentos turísticos (octubre de 2026)",
   "Ocupación de apartamentos turísticos (%) (octubre de 2026)",
   "Pernoctaciones en apartamentos de residentes en España (octubre de 2026)",
-  "Pernoctaciones en apartamentos de residentes en el extranjero (octubre de 2026)"
+  "Pernoctaciones en apartamentos de residentes en el extranjero (octubre de 2026)",
+  "Paro registrado (noviembre de 2026)",
+  "Contratos (noviembre de 2026)"
  ],
  "turismo_marbella": {
   "viajeros_hotel": {
@@ -208,11 +210,11 @@
  },
  "economia_marbella": {
   "paro_registrado": {
-   "periodo": "2026-10",
-   "mes": "octubre de 2026",
-   "valor": 6515,
-   "anio_anterior": 7091,
-   "variacion_interanual_pct": -8.1,
+   "periodo": "2026-11",
+   "mes": "noviembre de 2026",
+   "valor": 6714,
+   "anio_anterior": 7172,
+   "variacion_interanual_pct": -6.4,
    "indicador": "Paro registrado"
   },
   "afiliados_seguridad_social": {
@@ -224,13 +226,13 @@
    "indicador": "Afiliados a la Seguridad Social"
   },
   "contratos": {
-   "periodo": "2026-10",
-   "mes": "octubre de 2026",
-   "valor": 3999,
-   "anio_anterior": 4602,
-   "variacion_interanual_pct": -13.1,
+   "periodo": "2026-11",
+   "mes": "noviembre de 2026",
+   "valor": 3622,
+   "anio_anterior": 4076,
+   "variacion_interanual_pct": -11.1,
    "indicador": "Contratos",
-   "pct_indefinidos": 63.3
+   "pct_indefinidos": 64.4
   }
  },
  "noticias_candidatas": [
@@ -238,11 +240,11 @@
    "titular": "Marbella invertirá 25 millones en cuatro años en un plan de mantenimiento de los distritos",
    "fuente": "Diario Sur",
    "fecha": "2026-12-06",
-   "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVWxLTldIWlpYV3FBWEg4SWxKS3pRdDNUWnd5Z0ZzX0J5ZmczelREWEQ0N0ZUczJna0U3OU1BMVZ1U2N0Ql95eU9BRkR4UUFlVFNCcU5VTDg2YklXODVPeHd1c0xsTlUtQ1Jib1BrRldyM3NEQmhoYjZLYWtKbEctRGhmME50QjNyR25yb2F6RGRQTW5zNTlPTnBGaU5hUmJqZXdwRmN6dHZzeVZiSmI1S2cyRVpvX1RQQ0g40gG7AUFVX3lxTE5VbEtOV0haWlhXcUFYSDhJbEpLelF0M1Rad3lnRnNfQnlmZzN6VERYRDQ3RlRzMmdrRTc5TUExVnVTY3RCX3l5T0FGRHhRQWVUU0JxTlVMODZiSVc4NU94d3VzTGxOVS1DUmJvUGtGV3Izc0RCaGhiNktha0psRy1EaGYwTnRCM3JHbnJvYXpEZFBNbnM1OU9OcEZpTmFSYmpld3BGY3p0dnN5VmJKYjVLZzJFWm9fVFBDSDg?oc=5",
+   "enlace": "https://www.diariosur.es/marbella/marbella-invertira-millones-cuatro-anos-plan-mantenimiento-20261205190821-nt_amp.html",
    "medios": 1,
    "otros_titulares": [],
    "id": 1,
-   "imagen": "%%FOTO_URL%%"
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-01.jpg"
   },
   {
    "titular": "Descubre el interior de la Costa del Sol: pueblos con encanto, sabores de temporada y la posibilidad de vivir un sinfín de experiencias",
@@ -321,26 +323,13 @@
    "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-08.jpg"
   },
   {
-   "titular": "Mijas vuelve a unir Navidad, turismo y solidaridad con la Ruta de los Árboles Solidarios",
-   "fuente": "AZ Costa del Sol",
-   "fecha": "2026-12-04",
-   "enlace": "https://www.azcostadelsol.com/mijas/mijas-vuelve-a-unir-navidad-turismo-y-solidaridad-con-la-ruta-de-los-arboles-solidarios/",
-   "medios": 3,
-   "otros_titulares": [
-    "La Costa del Sol achaca a la falta de trenes de alta velocidad la caída de la ocupación hotelera y teme una Navidad a la baja",
-    "Marbella y San Pedro Alcántara iluminan la Navidad y ponen música el inicio de las fiestas"
-   ],
-   "id": 9,
-   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-09.jpg"
-  },
-  {
    "titular": "El doble crimen en un hotel de Marbella que ha prescrito sin culpables: un niño de siete años y un peluquero fueron asesinados a tiros en 2004",
    "fuente": "Telecinco",
    "fecha": "2026-12-04",
    "enlace": "https://www.telecinco.es/noticias/sucesos/20261204/doble-crimen-hotel-marbella-2004-prescribe-sin-culpables-asesinato-nino-peluquero_18_020897219.html",
    "medios": 1,
    "otros_titulares": [],
-   "id": 10,
+   "id": 9,
    "imagen": "%%FOTO_URL%%"
   },
   {
@@ -350,6 +339,19 @@
    "enlace": "https://www.preferente.com/noticias-de-hoteles/andalucia-canarias-y-baleares-encabezan-el-tiron-de-las-reservas-hoteleras-353431.html",
    "medios": 1,
    "otros_titulares": [],
+   "id": 10,
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-10.jpg"
+  },
+  {
+   "titular": "Mijas vuelve a unir Navidad, turismo y solidaridad con la Ruta de los Árboles Solidarios",
+   "fuente": "AZ Costa del Sol",
+   "fecha": "2026-12-04",
+   "enlace": "https://www.azcostadelsol.com/mijas/mijas-vuelve-a-unir-navidad-turismo-y-solidaridad-con-la-ruta-de-los-arboles-solidarios/",
+   "medios": 3,
+   "otros_titulares": [
+    "La Costa del Sol achaca a la falta de trenes de alta velocidad la caída de la ocupación hotelera y teme una Navidad a la baja",
+    "Marbella y San Pedro Alcántara iluminan la Navidad y ponen música el inicio de las fiestas"
+   ],
    "id": 11,
    "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-11.jpg"
   },
@@ -478,11 +480,11 @@
    "titular": "Ceuta recibe el Premio Institución de CIT Marbella entre muestras de apoyo a la ciudad",
    "fuente": "Ceuta Actualidad",
    "fecha": "2026-11-30",
-   "enlace": "https://www.ceutaactualidad.com/economia/ceuta-recibe-premio-institucion-cit-marbella-entre-muestras-apoyo-ciudad/20261130163341290243.html",
+   "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPLTU0X3ZVZUdEWW9teWFfS1RVcVZKRDNLNWRMYVpnRGxNLUxXVGJiY0c4dlZtWGhBdjNjaXpJRVZIeUp1aVBTMEV4MnJSQVEwajdfbTBVdWktWE9rMnY2alY2Qjk4eUVIaC1KaldSUnY4RjkwQVk2Ml8xTGdQR1JNQ1haVnpQcFpHWlhZOTJfMlhNRGkybENqeFBkVDQ0Tkt5ZHJDR3R6OURQX0F2MTRGOVljRi15d0hyUExSZUpHcWlEYVg0cHJKMWhBaFl3VjVNSnVpRGd30gHbAUFVX3lxTE0tMVBSMERqcGN5RjluVGtuY0N2Z3JHU29pRWl1UmVUdUd3ZUpDRTVMcGt6dnJuQk5ibGFfeEw0dDRFdjRqZ2JwXzZxbEhPdV9NOGtPR09XNnRuMFBtdmRxNW9ZTWt1b1Nzem9yMThfNkxaT0NSaXNfT2hzWjNLaVNWUUVWMVJQY085MFVlNjlmYklOdXpSbXc4azFaczdUZzFaN2NqRFFLZmVQb0xNN0F2ZmVzSU5XMzJ4dV8wT3lKVEp6cDNCN0JDbUhJLVQ4TWN6MFFDaHduMHdQOA?oc=5",
    "medios": 1,
    "otros_titulares": [],
    "id": 23,
-   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-23.jpg"
+   "imagen": "%%FOTO_URL%%"
   },
   {
    "titular": "Marriott amplía su cartera de lujo en España y Europa con cinco aperturas",
@@ -495,6 +497,16 @@
    "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-24.jpg"
   },
   {
+   "titular": "Campaña para impulsar la calidad turística en la Costa del Sol Axarquía",
+   "fuente": "Revista Lugar de Encuentro",
+   "fecha": "2026-11-30",
+   "enlace": "https://revistalugardeencuentro.com/2026/11/30/campana-para-impulsar-la-calidad-turistica-en-la-costa-del-sol-axarquia/",
+   "medios": 1,
+   "otros_titulares": [],
+   "id": 25,
+   "imagen": "%%FOTO_URL%%"
+  },
+  {
    "titular": "El hotel Don Pepe Gran Meliá reabrirá en Marbella el 21 de diciembre con 14 suites con piscina privada",
    "fuente": "La Revue des Hôtels",
    "fecha": "2026-11-29",
@@ -503,18 +515,18 @@
    "otros_titulares": [
     "Hotel Don Pepe Gran Meliá reabre el 21 de diciembre"
    ],
-   "id": 25,
-   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-25.jpg"
+   "id": 26,
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-26.jpg"
   },
   {
    "titular": "Anna Huang hace historia en el Andalucía Costa del Sol Open de España presented by Oysho – RFEG",
    "fuente": "Real Federación Española de Golf",
    "fecha": "2026-11-29",
-   "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNd21VS2c1OHNwN2FCbml6QXpxVl94bGJDb2pMQ3QwVjNCdF92MVFfai1DdnRObjQ3SFhBYkRmQW1MLV8tSGhONnFtbnRMSU1qcFpxVzBPOTlENHhnbTl4Q1diVGIteWs3bEpRX0dsRkZCWG0wdkxRZEVieGQ0eFlDdG53NndFRXNJek5uT3MwcDZyLTNpN0FfS2o0Ym5BalZwWWQzNEM4Z0IxTC10SjQ3ZDBkR2pQUQ?oc=5",
+   "enlace": "https://rfegolf.es/noticia/anna-huang-hace-historia-en-el-andalucia-costa-del-sol-open-de-espana-presented-by-oysho",
    "medios": 1,
    "otros_titulares": [],
-   "id": 26,
-   "imagen": "%%FOTO_URL%%"
+   "id": 27,
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-27.jpg"
   },
   {
    "titular": "El Ayuntamiento de Marbella destaca la iniciativa de crear una escuela del taxista",
@@ -523,8 +535,8 @@
    "enlace": "https://www.azcostadelsol.com/marbella/el-ayuntamiento-de-marbella-destaca-la-iniciativa-de-crear-una-escuela-del-taxista/",
    "medios": 1,
    "otros_titulares": [],
-   "id": 27,
-   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-27.jpg"
+   "id": 28,
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-28.jpg"
   },
   {
    "titular": "Formentera, Ibiza y Marbella lideran el ranking de las playas más caras de España para veranear en 2026",
@@ -533,8 +545,8 @@
    "enlace": "https://comunicae.es/pt/notas-de-prensa/formentera-ibiza-y-marbella-lideran-el-ranking",
    "medios": 1,
    "otros_titulares": [],
-   "id": 28,
-   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-28.jpg"
+   "id": 29,
+   "imagen": "https://josehino.github.io/newsletter-turismo-marbella/boletin/not-2026-S50-29.jpg"
   }
  ],
  "graficas": [
