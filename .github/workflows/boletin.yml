@@ -44,8 +44,8 @@ jobs:
           if [ "$HECHA" != "$EDICION" ]; then
             # Falta el borrador de esta semana (el lunes no arrancó o falló): se genera ya
             echo "accion=generar" >> "$GITHUB_OUTPUT"
-          elif { [ "$DIA" = "2" ] && [ $((10#$HM)) -ge 1130 ]; } || [ "$DIA" = "3" ]; then
-            # Desde el martes 11:30 (espera a las 13:30) hasta el miércoles: se pide el envío.
+          elif { [ "$DIA" = "2" ] && [ $((10#$HM)) -ge 1130 ] && [ $((10#$HM)) -lt 1600 ]; } || { [ "$DIA" = "3" ] && [ $((10#$HM)) -ge 830 ]; }; then
+            # Martes de 11:30 (espera a las 13:30) a 16:00 o miércoles desde las 08:30: se pide el envío.
             # Make ignora las peticiones repetidas y no envía si el revisor no ha aprobado.
             echo "accion=enviar" >> "$GITHUB_OUTPUT"
           else
