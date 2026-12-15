@@ -1,17 +1,15 @@
 name: Boletín semanal
 
-# Lunes por la mañana: se recogen los datos, se generan las gráficas del tema
-# de la semana y se pide a Make el borrador (llega al revisor).
-# Martes 13:30 (hora de Madrid): se pide a Make el envío; solo sale si el
-# revisor ya lo aprobó (si lo aprueba más tarde, sale al aprobarlo).
+# Lunes (o en cuanto GitHub arranque, si falta el borrador de la semana): se
+# recogen los datos, se generan las gráficas y se pide a Make el borrador.
+# Martes 13:30 (hora de Madrid) y hasta el miércoles: se pide a Make el envío;
+# solo sale si el revisor ya lo aprobó (si lo aprueba más tarde, sale al aprobarlo).
 on:
   schedule:
-    - cron: "0 7 * * 1"                 # lunes 08:00-09:00 en España
-    # Martes: se arranca con margen (GitHub retrasa a menudo las tareas programadas)
-    # y la tarea espera dentro hasta las 13:30 de Madrid antes de enviar.
-    - cron: "15 9 * * 2"                # 11:15 en verano / 10:15 en invierno
-    - cron: "15 10 * * 2"               # 12:15 en verano / 11:15 en invierno
-    - cron: "15 11 * * 2"               # 13:15 en verano / 12:15 en invierno
+    # GitHub retrasa (o se salta) a menudo las tareas programadas, así que no se
+    # confía en una hora concreta: se arranca cada 2 horas de lunes a miércoles y
+    # el paso «¿Qué toca?» decide según el estado real (¿hay borrador de esta semana?).
+    - cron: "17 */2 * * 1-3"
   workflow_dispatch:
     inputs:
       accion:
@@ -31,24 +29,29 @@ jobs:
   boletin:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: ¿Qué toca?
         id: que
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "accion=${{ inputs.accion }}" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          DIA=$(TZ=Europe/Madrid date +%u); HORA=$(TZ=Europe/Madrid date +%H)
-          if [ "$DIA" = "1" ]; then
+          DIA=$(TZ=Europe/Madrid date +%u); HM=$(TZ=Europe/Madrid date +%H%M)
+          EDICION=$(TZ=Europe/Madrid python3 -c "import datetime as d;h=d.date.today();l=h-d.timedelta(days=h.weekday());a,s,_=l.isocalendar();print(f'{a}-S{s:02d}')")
+          HECHA=$(python3 -c "import json;print(json.load(open('docs/boletin/datos.json',encoding='utf-8'))['edicion'])")
+          echo "Madrid: día $DIA, hora $HM · edición $EDICION · último borrador $HECHA"
+          if [ "$HECHA" != "$EDICION" ]; then
+            # Falta el borrador de esta semana (el lunes no arrancó o falló): se genera ya
             echo "accion=generar" >> "$GITHUB_OUTPUT"
-          elif [ "$DIA" = "2" ] && [ "$HORA" -ge 10 ] && [ "$HORA" -le 15 ]; then
-            echo "accion=enviar" >> "$GITHUB_OUTPUT"      # si las dos ejecuciones envían, Make ignora la repetida
+          elif { [ "$DIA" = "2" ] && [ $((10#$HM)) -ge 1130 ]; } || [ "$DIA" = "3" ]; then
+            # Desde el martes 11:30 (espera a las 13:30) hasta el miércoles: se pide el envío.
+            # Make ignora las peticiones repetidas y no envía si el revisor no ha aprobado.
+            echo "accion=enviar" >> "$GITHUB_OUTPUT"
           else
             echo "accion=nada" >> "$GITHUB_OUTPUT"
           fi
-          echo "Madrid: día $DIA, hora $HORA"
 
-      - uses: actions/checkout@v4
-        if: steps.que.outputs.accion == 'generar'
 
       - uses: actions/setup-python@v5
         if: steps.que.outputs.accion == 'generar'
@@ -84,6 +87,7 @@ jobs:
       - name: Esperar a las 13:30 (hora de Madrid)
         if: steps.que.outputs.accion == 'enviar' && github.event_name == 'schedule'
         run: |
+          [ "$(TZ=Europe/Madrid date +%u)" = "2" ] || exit 0
           OBJ=$(TZ=Europe/Madrid date -d "today 13:30" +%s); AHORA=$(date +%s)
           if [ "$AHORA" -lt "$OBJ" ]; then
             echo "Esperando $(( (OBJ - AHORA) / 60 )) minutos hasta las 13:30"
