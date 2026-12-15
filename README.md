@@ -1,12 +1,12 @@
 # Marbella en Datos — boletín de turismo
 
-Boletín SEMANAL automático (sale los martes a las 13:30) con datos del Observatorio Turístico y del Observatorio Económico de Marbella, más noticias del sector.
+Boletín SEMANAL automático (sale los lunes a las 8:30) con datos del Observatorio Turístico y del Observatorio Económico de Marbella, más noticias del sector.
 
 ## Cómo funciona
 
-1. **GitHub Actions** (`.github/workflows/boletin.yml`): el **lunes** `build.py` genera `docs/boletin/datos.json`, las gráficas del tema de la semana (rotan: hoteles, apartamentos/VUT, mercados, empleo) y `plantilla.html`, y pide el borrador a Make. El **martes a las 13:30** pide el envío.
+1. **GitHub Actions** (`.github/workflows/boletin.yml`): el **viernes** `build.py` genera `docs/boletin/datos.json`, las gráficas del tema de la semana (rotan: hoteles, apartamentos/VUT, mercados, empleo) y `plantilla.html`, y pide el borrador a Make. El **lunes a las 8:30** pide el envío. Los dos avisos los lanza el Worker de Cloudflare `boletin-disparador` (dev\\boletin-disparador); los crons de GitHub quedan de respaldo.
 2. **Make, escenario "Boletín"**: GPT redacta los textos a partir de `datos.json`, rellena la plantilla y manda el **borrador al revisor** con un enlace a `revision.html`.
-3. El revisor **aprueba** (si es antes del martes 13:30 queda programado; si es después, sale en el momento) o **pide cambios** (GPT rehace el borrador y le llega uno nuevo).
+3. El revisor **aprueba** (si es antes del lunes 8:30 queda programado; si es después, sale en el momento) o **pide cambios** (GPT rehace el borrador y le llega uno nuevo).
 4. **Make, escenario "Suscripciones"**: altas con doble confirmación, confirmaciones y bajas desde la web (`docs/`, GitHub Pages).
 
 ## Ficheros

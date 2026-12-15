@@ -554,10 +554,11 @@ def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     # BOLETIN_FECHA=AAAA-MM-DD permite simular otra semana (pruebas)
     hoy = dt.date.fromisoformat(os.environ["BOLETIN_FECHA"]) if os.environ.get("BOLETIN_FECHA") else dt.date.today()
-    lunes = hoy - dt.timedelta(days=hoy.weekday())
+    # La edición es la semana ISO del lunes en que sale. De viernes a domingo se
+    # prepara el borrador del lunes siguiente.
+    lunes = hoy - dt.timedelta(days=hoy.weekday()) + dt.timedelta(days=7 if hoy.weekday() >= 4 else 0)
     anio, semana, _ = lunes.isocalendar()
     edicion = f"{anio}-S{semana:02d}"
-    martes = lunes + dt.timedelta(days=1)
     tema = TEMAS[semana % len(TEMAS)]
     previo = {}
     if (SALIDA / "datos.json").exists():
@@ -655,8 +656,8 @@ def main():
         "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "edicion": edicion,
         "edicion_texto": f"Semana del {lunes.day} de {MESES[lunes.month - 1]} de {lunes.year}",
-        "envio": hora_madrid(martes, 13, 30),
-        "envio_texto": f"martes {martes.day} de {MESES[martes.month - 1]} a las 13:30",
+        "envio": hora_madrid(lunes, 8, 30),
+        "envio_texto": f"lunes {lunes.day} de {MESES[lunes.month - 1]} a las 8:30",
         "tema": tema,
         "novedades": [],
         "turismo_marbella": turismo,

@@ -1,15 +1,14 @@
 name: Boletín semanal
 
-# Lunes (o en cuanto GitHub arranque, si falta el borrador de la semana): se
-# recogen los datos, se generan las gráficas y se pide a Make el borrador.
-# Martes 13:30 (hora de Madrid) y hasta el miércoles: se pide a Make el envío;
-# solo sale si el revisor ya lo aprobó (si lo aprueba más tarde, sale al aprobarlo).
+# Sale los LUNES a las 8:30 (hora de Madrid). Los avisos los lanza el Worker de
+# Cloudflare «boletin-disparador» (viernes: generar · lunes 8:30: enviar); estos
+# crons de GitHub son solo de RESPALDO, porque GitHub los retrasa o se los salta.
+# Viernes a lunes: si falta el borrador de la edición, se genera y se pide a Make.
+# Lunes 8:30-16:00 o martes 8:30-16:00 (rescate): se pide el envío; solo sale si el revisor
+# ya lo aprobó (si lo aprueba más tarde, sale al aprobarlo). Make ignora repetidos.
 on:
   schedule:
-    # GitHub retrasa (o se salta) a menudo las tareas programadas, así que no se
-    # confía en una hora concreta: se arranca cada 2 horas de lunes a miércoles y
-    # el paso «¿Qué toca?» decide según el estado real (¿hay borrador de esta semana?).
-    - cron: "17 */2 * * 1-3"
+    - cron: "17 */2 * * 0,1,2,5,6"      # cada 2 h de viernes a martes (respaldo)
   workflow_dispatch:
     inputs:
       accion:
@@ -38,14 +37,15 @@ jobs:
             echo "accion=${{ inputs.accion }}" >> "$GITHUB_OUTPUT"; exit 0
           fi
           DIA=$(TZ=Europe/Madrid date +%u); HM=$(TZ=Europe/Madrid date +%H%M)
-          EDICION=$(TZ=Europe/Madrid python3 -c "import datetime as d;h=d.date.today();l=h-d.timedelta(days=h.weekday());a,s,_=l.isocalendar();print(f'{a}-S{s:02d}')")
+          EDICION=$(TZ=Europe/Madrid python3 -c "import datetime as d;h=d.date.today();l=h-d.timedelta(days=h.weekday()-(7 if h.weekday()>=4 else 0));a,s,_=l.isocalendar();print(f'{a}-S{s:02d}')")
           HECHA=$(python3 -c "import json;print(json.load(open('docs/boletin/datos.json',encoding='utf-8'))['edicion'])")
           echo "Madrid: día $DIA, hora $HM · edición $EDICION · último borrador $HECHA"
-          if [ "$HECHA" != "$EDICION" ]; then
-            # Falta el borrador de esta semana (el lunes no arrancó o falló): se genera ya
+          if [ "$HECHA" != "$EDICION" ] && { [ "$DIA" = "6" ] || [ "$DIA" = "7" ] || [ "$DIA" = "1" ] || { [ "$DIA" = "5" ] && [ $((10#$HM)) -ge 1000 ]; }; }; then
+            # Falta el borrador de la edición: el Worker lo pide el viernes a las 9:00;
+            # si a las 10:00 del viernes aún no está, o en el fin de semana o el lunes, se genera aquí
             echo "accion=generar" >> "$GITHUB_OUTPUT"
-          elif { [ "$DIA" = "2" ] && [ $((10#$HM)) -ge 1130 ] && [ $((10#$HM)) -lt 1600 ]; } || { [ "$DIA" = "3" ] && [ $((10#$HM)) -ge 830 ]; }; then
-            # Martes de 11:30 (espera a las 13:30) a 16:00 o miércoles desde las 08:30: se pide el envío.
+          elif [ "$HECHA" = "$EDICION" ] && { { [ "$DIA" = "1" ] && [ $((10#$HM)) -ge 700 ] && [ $((10#$HM)) -lt 1600 ]; } || { [ "$DIA" = "2" ] && [ $((10#$HM)) -ge 830 ] && [ $((10#$HM)) -lt 1600 ]; }; }; then
+            # Lunes de 7:00 (espera a las 8:30) a 16:00, o martes de 8:30 a 16:00: se pide el envío.
             # Make ignora las peticiones repetidas y no envía si el revisor no ha aprobado.
             echo "accion=enviar" >> "$GITHUB_OUTPUT"
           else
@@ -84,13 +84,13 @@ jobs:
           done
           echo "Pages tarda más de lo normal; se pide el borrador igualmente"
 
-      - name: Esperar a las 13:30 (hora de Madrid)
+      - name: Esperar a las 8:30 (hora de Madrid)
         if: steps.que.outputs.accion == 'enviar' && github.event_name == 'schedule'
         run: |
-          [ "$(TZ=Europe/Madrid date +%u)" = "2" ] || exit 0
-          OBJ=$(TZ=Europe/Madrid date -d "today 13:30" +%s); AHORA=$(date +%s)
+          [ "$(TZ=Europe/Madrid date +%u)" = "1" ] || exit 0
+          OBJ=$(TZ=Europe/Madrid date -d "today 08:30" +%s); AHORA=$(date +%s)
           if [ "$AHORA" -lt "$OBJ" ]; then
-            echo "Esperando $(( (OBJ - AHORA) / 60 )) minutos hasta las 13:30"
+            echo "Esperando $(( (OBJ - AHORA) / 60 )) minutos hasta las 8:30"
             sleep $(( OBJ - AHORA ))
           fi
 
@@ -102,8 +102,8 @@ jobs:
           ACCION: ${{ steps.que.outputs.accion }}
         run: |
           if [ -z "$WEBHOOK" ]; then echo "Falta el secreto MAKE_WEBHOOK_BOLETIN"; exit 1; fi
-          # La edición es la semana ISO del lunes, igual que en build.py
-          EDICION=$(TZ=Europe/Madrid python3 -c "import datetime as d;h=d.date.today();l=h-d.timedelta(days=h.weekday());a,s,_=l.isocalendar();print(f'{a}-S{s:02d}')")
+          # La edición es la semana ISO del lunes del envío, igual que en build.py
+          EDICION=$(TZ=Europe/Madrid python3 -c "import datetime as d;h=d.date.today();l=h-d.timedelta(days=h.weekday()-(7 if h.weekday()>=4 else 0));a,s,_=l.isocalendar();print(f'{a}-S{s:02d}')")
           ENVIO=""
           if [ "$ACCION" = "generar" ]; then
             ENVIO=$(python3 -c "import json;print(json.load(open('docs/boletin/datos.json',encoding='utf-8'))['envio'])")

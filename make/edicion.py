@@ -79,7 +79,7 @@ AVISO = (
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff7e6;border-bottom:2px solid #f59e0b">'
     '<tr><td align="center" style="padding:16px 12px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#78350f">'
     '<strong>BORRADOR PARA REVISIÓN</strong> · Edición @@ED@@ · Todavía no se ha enviado a nadie.<br>'
-    'Si lo apruebas antes del martes a las 13:30 saldrá a esa hora; si lo apruebas después, saldrá en el momento.<br>'
+    'Si lo apruebas antes del lunes a las 8:30 saldrá a esa hora; si lo apruebas después, saldrá en el momento.<br>'
     f'<a href="{WEB}/revision.html?ed=@@ED@@&k={CLAVE}" '
     'style="display:inline-block;margin-top:10px;background:#0b5cad;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">'
     'Aprobar o pedir cambios</a></td></tr></table>'
@@ -156,7 +156,7 @@ enviar = [
      "filter": {"name": "Enviar ahora", "conditions": [
          # aprobado después de la hora de envío...
          [ES_APROBAR, *BORRADOR_OK, cond("{{now}}", "date:greaterorequal", "{{20.envio}}")],
-         # ...o llega la hora (GitHub, martes 13:30) y ya estaba aprobado
+         # ...o llega la hora (Worker de Cloudflare, lunes 8:30) y ya estaba aprobado
          [cond("{{1.accion}}", "text:equal", "enviar"), cond("{{20.estado}}", "text:equal", "aprobado"),
           cond("{{20.edicion}}", "text:equal", "{{1.edicion}}")]]},
      "mapper": {"key": "borrador", "data": {"estado": "enviado", "fecha": "{{now}}"},
